@@ -82,3 +82,9 @@ where id in (select id from Student where birthday like '%2000%')
 
 --Возраст самого молодого обучающегося
 select TIMESTAMPDIFF(year, MAX(birthday), NOW()) as year from Student
+
+--Перенести занятия на 30 минут вперед
+update Timepair set 
+start_pair=TIMESTAMPADD(MINUTE,30,start_pair), 
+end_pair=TIMESTAMPADD(MINUTE,30,end_pair)
+
