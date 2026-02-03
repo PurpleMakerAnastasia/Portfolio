@@ -59,4 +59,26 @@ where id in (
         )
     )
 
+--Вывести вылеты в определенное время
+select*from trip 
+where time_out>='1900-01-01 10:00' and time_out<='1900-01-01 14:00' 
 
+--Траты членов семьи в 2005 году
+select 
+member_name,
+status,
+sum(amount*unit_price) as costs
+from FamilyMembers f 
+JOIN Payments p ON member_id=family_member
+where amount is not null 
+and date>='2005-01-01' 
+and date<='2005-12-31'
+group by member_id
+
+--Найти процент учеников, родившихся в 2000м году
+select FLOOR(COUNT(id)*100/(select COUNT(*) from Student)) as percent
+from Student
+where id in (select id from Student where birthday like '%2000%')
+
+--Возраст самого молодого обучающегося
+select TIMESTAMPDIFF(year, MAX(birthday), NOW()) as year from Student
